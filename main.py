@@ -6,6 +6,10 @@ from player import Player
 def main():
     pygame.init()
     
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+    
     # initialize the screen
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -23,9 +27,10 @@ def main():
 
         screen.fill((0, 0, 0))
 
-        # draw game components
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+
+        for sprite in drawable:
+            sprite.draw(screen)
 
         pygame.display.flip()
         dt = py_clock.tick(60) / 1000.0
