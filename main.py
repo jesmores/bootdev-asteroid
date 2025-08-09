@@ -58,7 +58,7 @@ def main():
             for asteroid in asteroids:
                 if shot.collides_with(asteroid):
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
             # check if shot lifetime exceeded
             if shot.lifetime > SHOT_MAX_LIFETIME:
                 shot.kill()
