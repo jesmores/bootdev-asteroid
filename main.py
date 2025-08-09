@@ -22,8 +22,11 @@ def main():
                 return
 
         screen.fill((0, 0, 0))
+
         # draw game components
+        player.update(dt)
         player.draw(screen)
+
         pygame.display.flip()
         dt = py_clock.tick(60) / 1000.0
 
