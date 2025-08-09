@@ -51,6 +51,18 @@ def main():
                 print("Game over!")
                 pygame.quit()
                 return
+        
+        # shot management
+        for shot in shots:
+            # check collision with asteroids
+            for asteroid in asteroids:
+                if shot.collides_with(asteroid):
+                    shot.kill()
+                    asteroid.kill()
+            # check if shot lifetime exceeded
+            if shot.lifetime > SHOT_MAX_LIFETIME:
+                shot.kill()
+
 
         pygame.display.flip()
 
